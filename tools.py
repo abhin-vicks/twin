@@ -3,12 +3,14 @@ import os
 import requests
 from dotenv import load_dotenv
 
-load_dotenv(override=True)
+load_dotenv()
 ntfy_topic = os.getenv("NTFY_TOPIC")
+print("NTFY_TOPIC set:", bool(ntfy_topic), "| length:", len(ntfy_topic or ""), flush=True)
 
 ntfy_url = f"https://ntfy.sh/{ntfy_topic}"
 
 def push(message, title="Twin app", priority="default"):
+    print("push() called", flush=True)
     try:
         requests.post(
             ntfy_url,
@@ -16,6 +18,7 @@ def push(message, title="Twin app", priority="default"):
             headers={"Title": title, "Priority": priority},
             timeout=10,
         )
+        print("ntfy status:", r.status_code, r.text[:200], flush=True)
     except Exception as e:
         print("Notify failed:", e)
 
