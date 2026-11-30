@@ -12,7 +12,7 @@ ntfy_url = f"https://ntfy.sh/{ntfy_topic}"
 def push(message, title="Twin app", priority="default"):
     print("push() called", flush=True)
     try:
-        requests.post(
+        r = requests.post(
             ntfy_url,
             data=message.encode("utf-8"),
             headers={"Title": title, "Priority": priority},
@@ -20,7 +20,7 @@ def push(message, title="Twin app", priority="default"):
         )
         print("ntfy status:", r.status_code, r.text[:200], flush=True)
     except Exception as e:
-        print("Notify failed:", e)
+        print("Notify failed:", e, flush=True)
 
 
 def record_user_details(email, name="Name not provided", notes="not provided"):
