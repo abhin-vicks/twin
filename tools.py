@@ -16,7 +16,7 @@ def push(message, title="Twin app", priority="default"):
             ntfy_url,
             data=message.encode("utf-8"),
             headers={"Title": title, "Priority": priority},
-            timeout=10,
+            timeout=20,
         )
         print("ntfy status:", r.status_code, r.text[:200], flush=True)
     except Exception as e:
