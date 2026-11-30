@@ -8,18 +8,18 @@ telegram_token = os.getenv("TELEGRAM_TOKEN")
 telegram_chat_id = os.getenv("TELEGRAM_CHAT_ID")
 
 telegram_url = f"https://api.telegram.org/bot{telegram_token}/sendMessage";
-tok = telegram_token or ""
-print(
-    "Telegram token check | set:", bool(tok),
-    "| has colon:", ":" in tok,
-    "| digits before colon:", tok.split(":")[0].isdigit(),
-    "| length:", len(tok),
-    "| has space/quote:", any(c in tok for c in " \"'<>\n"),
-    "| chat_id set:", bool(telegram_chat_id),
-    flush=True,
-)
 
 def push(message, title="Twin app", priority="default"):
+    tok = telegram_token or ""
+    print(
+        "Telegram token check | set:", bool(tok),
+        "| has colon:", ":" in tok,
+        "| digits before colon:", tok.split(":")[0].isdigit(),
+        "| length:", len(tok),
+        "| has space/quote:", any(c in tok for c in " \"'<>\n"),
+        "| chat_id set:", bool(telegram_chat_id),
+        flush=True,
+    )
     print("push() called", flush=True)
     try:
         r = requests.post(
