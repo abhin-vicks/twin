@@ -350,6 +350,18 @@ button[variant="primary"] svg {
   .gradio-container { padding: 22px 14px 36px !important; }
   .gradio-container h1 { font-size: 22px !important; }
 }
+
+/* Text inside bubbles also has the class "chatbot": undo the frame styles on it */
+.message-row .md.chatbot,
+.message-row .prose.chatbot {
+  border: 0 !important;
+  min-height: 0 !important;
+}
+
+/* Bubbles have one .message div inside another: pad only the outer one */
+.message-row .message .message {
+  padding: 0 !important;
+}
 """
 
 JS = """
