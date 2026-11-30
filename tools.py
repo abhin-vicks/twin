@@ -4,23 +4,25 @@ import requests
 from dotenv import load_dotenv
 
 load_dotenv()
-ntfy_topic = os.getenv("NTFY_TOPIC")
-print("NTFY_TOPIC set:", bool(ntfy_topic), "| length:", len(ntfy_topic or ""), flush=True)
+telegram_token = os.getenv("TELEGRAM_TOKEN")
+telegram_chat_id = os.getenv("TELEGRAM_CHAT_ID")
 
-ntfy_url = f"https://ntfy.sh/{ntfy_topic}"
+telegram_url = f"https://api.telegram.org/bot{telegram_token}/sendMessage";
+print("Telegram configured:", bool(telegram_token and telegram_chat_id), flush=True)
 
 def push(message, title="Twin app", priority="default"):
     print("push() called", flush=True)
     try:
         r = requests.post(
-            ntfy_url,
-            data=message.encode("utf-8"),
-            headers={"Title": title, "Priority": priority},
-            timeout=20,
+            telegram_url,
+            json={"chat_id": telegram_chat_id, "text": f"{title}: {message}"[:4000]},
+            timeout=10,
         )
-        print("ntfy status:", r.status_code, r.text[:200], flush=True)
+        print("telegram status:", r.status_code, flush=True)
+        if r.status_code != 200:
+            print("telegram error:", r.text[:200], flush=True)
     except Exception as e:
-        print("Notify failed:", e, flush=True)
+        print("Notify failed:", type(e).__name__, flush=True)
 
 
 def record_user_details(email, name="Name not provided", notes="not provided"):
