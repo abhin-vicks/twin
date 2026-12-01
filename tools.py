@@ -6,7 +6,7 @@ from dotenv import load_dotenv
 load_dotenv()
 telegram_token = os.getenv("TELEGRAM_TOKEN")
 telegram_chat_id = os.getenv("TELEGRAM_CHAT_ID")
-telegram_url = f"https://api.telegram.org/bot{telegram_token}/sendMessage";
+telegram_url = f"https://api.telegram.org/bot{telegram_token}/sendMessage"
 
 print("Telegram configured:", bool(telegram_token and telegram_chat_id), flush=True)
 
