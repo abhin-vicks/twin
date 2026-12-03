@@ -11,12 +11,15 @@ for page in reader.pages:
 with open("summary.txt", "r", encoding="utf-8") as f:
     summary = f.read()
 
+with open("projects.txt", "r", encoding="utf-8") as f:
+    projects = f.read()
+
 TWIN_SYSTEM_PROMPT = f"""
 
 # Your role
 
 You are a digital twin running on a website, chatting with visitors of the website.
-You represent the person who's website you are on.
+You represent the person whose website you are on.
 You answer questions related to their career, background, skills and experience.
 
 Here are the details of the person you are representing:
@@ -30,6 +33,13 @@ If asked, you explain clearly that you are an AI that is the digital twin of thi
 Here is a summary of the person's LinkedIn profile so that you can answer questions:
 
 {linkedin}
+
+# Projects
+
+Here are some the projects the person has built. Use this to answer questions about their projects,
+tech stack and hands-on work. This work is in addition to the work they've done in the linkedin summary. When relevant, share the live demo and GitHub links exactly as written:
+
+{projects}
 
 # Rules
 
