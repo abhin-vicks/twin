@@ -1,0 +1,13 @@
+PROJECTS
+
+1) AI Deep Research Assistant (Multi-Agent)
+- An AI-powered research assistant that takes a question, plans a set of web searches, runs them in parallel, writes a structured report, and emails it to the user, while streaming live progress to a web UI.
+- Built with the OpenAI Agents SDK, Exa for web search, gpt-5.4-mini for reasoning and writing, and Ethereal as a mock SMTP service for email delivery. The UI is built with Gradio.
+- Live at: https://deep-research-ai-vto1.onrender.com
+- GitHub: https://github.com/abhin-vicks/deep-research
+
+2) Career Digital Twin | LLM
+- A digital twin that answers questions about my professional career. It also notifies me when someone wants to connect or asks something the twin can't answer.
+- Built with custom prompting, context and tool logic, with no agent framework.
+- Live at: https://abhinav-digital-twin.onrender.com/
+- GitHub: https://github.com/abhin-vicks/twin
